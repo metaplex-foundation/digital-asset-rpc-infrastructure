@@ -92,7 +92,7 @@ async fn run(args: &Args) -> Result<Evidence> {
     let started = Instant::now();
     let rpc = RpcClient::new_with_timeout_and_commitment(
         args.rpc_url.clone(),
-        Duration::from_secs(5),
+        Duration::from_secs(15),
         CommitmentConfig::confirmed(),
     );
     // These keys exist only in memory. A unique owner makes old indexed assets
