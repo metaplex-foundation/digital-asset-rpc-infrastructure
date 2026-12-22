@@ -340,10 +340,7 @@ impl SearchAssetsQuery {
                 )
             })?;
 
-            let name_expr =
-                SimpleExpr::Custom(format!("chain_data->>'name' LIKE '%{}%'", name_as_str));
-
-            conditions = conditions.add(name_expr);
+            conditions = conditions.add(name_contains_expr(name_as_str));
             let rel = extensions::asset_data::Relation::Asset
                 .def()
                 .rev()
@@ -363,4 +360,9 @@ impl SearchAssetsQuery {
             joins,
         ))
     }
+}
+
+/// Matches assets whose on-chain name contains `name`, bound as a query parameter.
+pub fn name_contains_expr(name: &str) -> SimpleExpr {
+    Expr::expr(Expr::cust("chain_data->>'name'")).like(format!("%{}%", name))
 }
